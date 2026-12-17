@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Réserve tes bisous 💋</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>💋</text></svg>">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --rose: #ff7aa8;
+      --rose-fonce: #e2558a;
+      --rose-pale: #ffe4ee;
+      --creme: #fff8f3;
+      --texte: #5b3a4a;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      font-family: "Fredoka", system-ui, sans-serif;
+      color: var(--texte);
+      background: var(--creme);
+      background-image: radial-gradient(var(--rose-pale) 2px, transparent 2px);
+      background-size: 28px 28px;
+      display: flex;
+      justify-content: center;
+      padding: 2rem 1rem 3rem;
+    }
+    main {
+      width: 100%;
+      max-width: 460px;
+      background: #fff;
+      border-radius: 28px;
+      padding: 2rem 1.6rem;
+      box-shadow: 0 10px 0 var(--rose-pale), 0 20px 40px rgba(226, 85, 138, .15);
+      align-self: flex-start;
+    }
+    h1 {
+      text-align: center;
+      font-size: 1.9rem;
+      margin: 0 0 .3rem;
+      color: var(--rose-fonce);
+    }
+    .sous-titre {
+      text-align: center;
+      margin: 0 0 1.8rem;
+      opacity: .8;
+    }
+    .emoji-titre {
+      display: block;
+      text-align: center;
+      font-size: 3rem;
+      animation: battement 1.4s ease-in-out infinite;
+    }
+    @keyframes battement {
+      0%, 100% { transform: scale(1); }
+      15% { transform: scale(1.15); }
+      30% { transform: scale(1); }
+      45% { transform: scale(1.1); }
+    }
+    fieldset {
+      border: none;
+      margin: 0 0 1.4rem;
+      padding: 0;
+    }
+    legend, label.titre {
+      display: block;
+      font-weight: 600;
+      margin-bottom: .6rem;
+      font-size: 1.05rem;
+    }
+    .choix {
+      display: grid;
+      gap: .5rem;
+    }
+    .choix label {
+      display: flex;
+      align-items: center;
+      gap: .6rem;
+      padding: .65rem .9rem;
+      border: 2px solid var(--rose-pale);
+      border-radius: 16px;
+      cursor: pointer;
+      transition: all .15s;
+    }
+    .choix label:hover { border-color: var(--rose); }
+    .choix input { accent-color: var(--rose-fonce); }
+    .choix label:has(input:checked) {
+      background: var(--rose-pale);
+      border-color: var(--rose);
+    }
+    .choix small { opacity: .65; }
+    input[type="text"], input[type="date"], textarea {
+      width: 100%;
+      font: inherit;
+      color: inherit;
+      padding: .7rem .9rem;
+      border: 2px solid var(--rose-pale);
+      border-radius: 16px;
+      outline: none;
+      background: #fff;
+    }
+    input:focus, textarea:focus { border-color: var(--rose); }
+    textarea { resize: vertical; min-height: 70px; }
+    .aide { font-size: .85rem; opacity: .65; margin-top: .3rem; }
+    button {
+      width: 100%;
+      font: inherit;
+      font-weight: 600;
+      font-size: 1.15rem;
+      color: #fff;
+      background: var(--rose);
+      border: none;
+      border-radius: 999px;
+      padding: .9rem;
+      cursor: pointer;
+      box-shadow: 0 5px 0 var(--rose-fonce);
+      transition: transform .1s, box-shadow .1s;
+    }
+    button:hover { background: var(--rose-fonce); }
+    button:active { transform: translateY(4px); box-shadow: 0 1px 0 var(--rose-fonce); }
+    button:disabled { opacity: .6; cursor: wait; }
+    .cache { display: none; }
+    #merci { text-align: center; }
+    #merci .grand { font-size: 4rem; animation: battement 1.4s ease-in-out infinite; }
+    #erreur { color: #c0392b; text-align: center; margin-top: 1rem; }
+    footer { text-align: center; font-size: .8rem; opacity: .5; margin-top: 1.5rem; }
+  </style>
+</head>
+<body>
+<main>
+  <section id="formulaire-zone">
+    <span class="emoji-titre">💋</span>
+    <h1>Réserve tes bisous</h1>
+    <p class="sous-titre">Bisous et câlins de Mathieu, livrés en main propre.<br>Service gratuit, sans abonnement, sans conditions.</p>
+
+    <form name="reservation" method="POST" data-netlify="true" netlify-honeypot="pot" id="formulaire">
+      <input type="hidden" name="form-name" value="reservation">
+      <p class="cache"><label>Ne pas remplir : <input name="pot"></label></p>
+
+      <fieldset>
+        <label class="titre" for="prenom">Qui commande ?</label>
+        <input type="text" id="prenom" name="prenom" placeholder="Ton prénom (ou ton petit surnom)" required>
+      </fieldset>
+
+      <fieldset>
+        <legend>Combien de bisous ? 💋</legend>
+        <div class="choix">
+          <label><input type="radio" name="bisous" value="0 : juste un regard tendre"> 0️⃣ <small>Juste un regard tendre</small></label>
+          <label><input type="radio" name="bisous" value="1 : un seul, mais bien placé" checked> 1️⃣ <small>Un seul, mais bien placé</small></label>
+          <label><input type="radio" name="bisous" value="2 : un pour toi, un pour moi"> 2️⃣ <small>Un pour toi, un pour moi</small></label>
+          <label><input type="radio" name="bisous" value="3 : front, nez, bout des lèvres"> 3️⃣ <small>Front, nez, bout des lèvres</small></label>
+          <label><input type="radio" name="bisous" value="4 : un par saison"> 4️⃣ <small>Un par saison</small></label>
+          <label><input type="radio" name="bisous" value="Une pluie de bisous (on arrête de compter)"> 🌧️ <small>Une pluie de bisous (on arrête de compter)</small></label>
+          <label><input type="radio" name="bisous" value="Infini : forfait illimité, sans engagement"> ♾️ <small>Forfait illimité, sans engagement</small></label>
+        </div>
+      </fieldset>
+
+      <fieldset>
+        <legend>Et en câlins ? 🤗</legend>
+        <div class="choix">
+          <label><input type="radio" name="calins" value="Aucun, je suis plutôt bisous"> 🙅 <small>Aucun, je suis plutôt bisous</small></label>
+          <label><input type="radio" name="calins" value="Câlin express (2 secondes chrono)" checked> ⚡ <small>Câlin express (2 secondes chrono)</small></label>
+          <label><input type="radio" name="calins" value="Câlin ours (10 secondes, grognement inclus)"> 🐻 <small>Câlin ours (10 secondes, grognement inclus)</small></label>
+          <label><input type="radio" name="calins" value="Câlin koala (durée indéterminée)"> 🐨 <small>Câlin koala (durée indéterminée)</small></label>
+          <label><input type="radio" name="calins" value="Câlin plaid + chocolat chaud"> ☕ <small>Câlin plaid + chocolat chaud</small></label>        </div>
+      </fieldset>
+
+      <fieldset>
+        <label class="titre" for="jour">Un jour en particulier ? 📅</label>
+        <input type="date" id="jour" name="jour">
+        <p class="aide">Facultatif. Sinon, livraison dès que possible.</p>
+      </fieldset>
+
+      <fieldset>
+        <label class="titre" for="mot">Un petit mot ? 💌</label>
+        <textarea id="mot" name="mot" placeholder="Facultatif"></textarea>
+      </fieldset>
+
+      <button type="submit" id="envoyer">Réserver 💕</button>
+      <p id="erreur" class="cache">Oups, le pigeon voyageur s'est perdu. Réessaie !</p>
+    </form>
+  </section>
+
+  <section id="merci" class="cache">
+    <div class="grand">💌</div>
+    <h1>Commande reçue !</h1>
+    <p>Mathieu a été prévenu. Prépare tes joues.</p>
+  </section>
+
+  <footer>Aucun bisou n'est remboursable.</footer>
+</main>
+
+<script>
+  const formulaire = document.getElementById('formulaire');
+  const bouton = document.getElementById('envoyer');
+  const erreur = document.getElementById('erreur');
+
+  formulaire.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    bouton.disabled = true;
+    erreur.classList.add('cache');
+    try {
+      const reponse = await fetch('/', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+        body: new URLSearchParams(new FormData(formulaire)).toString(),
+      });
+      if (!reponse.ok) throw new Error(reponse.status);
+      document.getElementById('formulaire-zone').classList.add('cache');
+      document.getElementById('merci').classList.remove('cache');
+    } catch {
+      erreur.classList.remove('cache');
+      bouton.disabled = false;
+    }
+  });
+</script>
+</body>
+</html>
