@@ -163,6 +163,7 @@
     button:disabled { opacity: .6; cursor: wait; }
     .cache { display: none; }
     #merci { text-align: center; }
+    #merci p { margin: 0 0 1.6rem; }
     #merci .grand { font-size: 4rem; animation: battement 1.4s ease-in-out infinite; }
     #erreur { color: #c0392b; text-align: center; margin-top: 1rem; }
     @media (min-width: 900px) {
@@ -233,9 +234,9 @@
       <fieldset class="centre">
         <legend>✨ Quelle ambiance ?</legend>
         <div class="bulles ambiance">
-          <label><input type="radio" name="ambiance" value="Amical"> 🤝 <span>Amical</span></label>
-          <label><input type="radio" name="ambiance" value="Tendre" checked> 🥰 <span>Tendre</span></label>
-          <label><input type="radio" name="ambiance" value="Passionné"> 🔥 <span>Passionné</span></label>
+          <label><input type="radio" name="✨ Ambiance" value="Amical"> 🤝 <span>Amical</span></label>
+          <label><input type="radio" name="✨ Ambiance" value="Tendre" checked> 🥰 <span>Tendre</span></label>
+          <label><input type="radio" name="✨ Ambiance" value="Passionné"> 🔥 <span>Passionné</span></label>
         </div>
       </fieldset>
 
@@ -243,34 +244,34 @@
       <fieldset class="carte carte-bisous">
         <legend>💋 Combien de bisous ?</legend>
         <div class="bulles">
-          <label><input type="radio" name="bisous" value="Juste un regard tendre"> 0️⃣ Juste un regard tendre</label>
-          <label><input type="radio" name="bisous" value="Un seul, mais bien placé" checked> 1️⃣ Un seul, mais bien placé</label>
-          <label><input type="radio" name="bisous" value="Un pour toi, un pour moi"> 2️⃣ Un pour toi, un pour moi</label>
-          <label><input type="radio" name="bisous" value="Front, nez, bout des lèvres"> 3️⃣ Front, nez, bout des lèvres</label>
-          <label><input type="radio" name="bisous" value="Un par saison"> 4️⃣ Un par saison</label>
-          <label><input type="radio" name="bisous" value="Une pluie de bisous (sans compter)"> 🌧️ Une pluie de bisous (sans compter)</label>
+          <label><input type="radio" name="💋 Bisous" value="Juste un regard tendre"> 0️⃣ Juste un regard tendre</label>
+          <label><input type="radio" name="💋 Bisous" value="Un seul, mais bien placé" checked> 1️⃣ Un seul, mais bien placé</label>
+          <label><input type="radio" name="💋 Bisous" value="Un pour toi, un pour moi"> 2️⃣ Un pour toi, un pour moi</label>
+          <label><input type="radio" name="💋 Bisous" value="Front, nez, bout des lèvres"> 3️⃣ Front, nez, bout des lèvres</label>
+          <label><input type="radio" name="💋 Bisous" value="Un par saison"> 4️⃣ Un par saison</label>
+          <label><input type="radio" name="💋 Bisous" value="Une pluie de bisous (sans compter)"> 🌧️ Une pluie de bisous (sans compter)</label>
         </div>
       </fieldset>
 
       <fieldset class="carte carte-calins">
         <legend>🤗 Et en câlins ?</legend>
         <div class="bulles">
-          <label><input type="radio" name="calins" value="Aucun, je suis plutôt bisous"> 🙅 Aucun, je suis plutôt bisous</label>
-          <label><input type="radio" name="calins" value="Câlin express (2 secondes chrono)" checked> ⚡ Câlin express (2 secondes chrono)</label>
-          <label><input type="radio" name="calins" value="Câlin ours (grognement inclus)"> 🐻 Câlin ours (grognement inclus)</label>
-          <label><input type="radio" name="calins" value="Câlin koala (durée indéterminée)"> 🐨 Câlin koala (durée indéterminée)</label>
-          <label><input type="radio" name="calins" value="Câlin cuillère (canapé obligatoire)"> 🥄 Câlin cuillère (canapé obligatoire)</label>
-          <label><input type="radio" name="calins" value="Câlin plaid + chocolat chaud"> ☕ Câlin plaid + chocolat chaud</label>
+          <label><input type="radio" name="🤗 Câlins" value="Aucun, je suis plutôt bisous"> 🙅 Aucun, je suis plutôt bisous</label>
+          <label><input type="radio" name="🤗 Câlins" value="Câlin express (2 secondes chrono)" checked> ⚡ Câlin express (2 secondes chrono)</label>
+          <label><input type="radio" name="🤗 Câlins" value="Câlin ours (grognement inclus)"> 🐻 Câlin ours (grognement inclus)</label>
+          <label><input type="radio" name="🤗 Câlins" value="Câlin koala (durée indéterminée)"> 🐨 Câlin koala (durée indéterminée)</label>
+          <label><input type="radio" name="🤗 Câlins" value="Câlin cuillère (canapé obligatoire)"> 🥄 Câlin cuillère (canapé obligatoire)</label>
+          <label><input type="radio" name="🤗 Câlins" value="Câlin plaid + chocolat chaud"> ☕ Câlin plaid + chocolat chaud</label>
         </div>
       </fieldset>
       </div>
 
       <div class="details">
         <label>📅 Un jour en particulier ? <small>Facultatif, sinon dès que possible</small>
-          <input type="date" name="jour">
+          <input type="date" name="📅 Jour">
         </label>
         <label>💌 Un petit mot ? <small>Facultatif, mais toujours apprécié</small>
-          <input type="text" name="mot" placeholder="Une précision, une envie…">
+          <input type="text" name="💌 Petit mot" placeholder="Une précision, une envie…">
         </label>
       </div>
 
@@ -282,7 +283,8 @@
   <section id="merci" class="cache">
     <div class="grand">💌</div>
     <h1>Commande reçue !</h1>
-    <p>Mathieu a été prévenu. Prépare tes joues.</p>
+    <p>Mathieu a été prévenu.<br><span id="message-merci"></span></p>
+    <button type="button" id="nouvelle-commande">Faire une nouvelle commande 💕</button>
   </section>
 
   <footer>
@@ -317,6 +319,27 @@
   const bouton = document.getElementById('envoyer');
   const erreur = document.getElementById('erreur');
 
+  const messagesBisous = {
+    'Juste un regard tendre': 'Le regard tendre est en cours de calibrage.',
+    'Un seul, mais bien placé': 'Un seul bisou, donc Mathieu vise juste.',
+    'Un pour toi, un pour moi': 'Un pour toi, un pour moi : les comptes sont tenus.',
+    'Front, nez, bout des lèvres': 'Front, nez, bout des lèvres : itinéraire validé.',
+    'Un par saison': 'Le premier arrive avant la fin de la saison.',
+    'Une pluie de bisous (sans compter)': 'Sors le parapluie, ça va tomber dru.',
+  };
+  const messagesCalins = {
+    'Aucun, je suis plutôt bisous': 'Côté câlins, on respecte ton choix.',
+    'Câlin express (2 secondes chrono)': 'Le chrono est prêt pour le câlin express.',
+    'Câlin ours (grognement inclus)': 'Le grognement de l\'ours est à l\'échauffement.',
+    'Câlin koala (durée indéterminée)': 'Libère ton agenda, le koala ne lâche rien.',
+    'Câlin cuillère (canapé obligatoire)': 'Grande ou petite, la cuillère arrive.',
+    'Câlin plaid + chocolat chaud': 'Le lait chauffe, le plaid est déplié.',
+  };
+  function messageMerci(donnees) {
+    const lignes = [messagesBisous[donnees.get('💋 Bisous')], messagesCalins[donnees.get('🤗 Câlins')]].filter(Boolean);
+    return lignes.length ? lignes.join(' ') : 'Ta commande est entre de bonnes mains (et bientôt de bons bras).';
+  }
+
   formulaire.addEventListener('submit', async (e) => {
     e.preventDefault();
     bouton.disabled = true;
@@ -328,12 +351,21 @@
         body: new URLSearchParams(new FormData(formulaire)).toString(),
       });
       if (!reponse.ok) throw new Error(reponse.status);
+      document.getElementById('message-merci').textContent = messageMerci(new FormData(formulaire));
       document.getElementById('formulaire-zone').classList.add('cache');
       document.getElementById('merci').classList.remove('cache');
     } catch {
       erreur.classList.remove('cache');
       bouton.disabled = false;
     }
+  });
+
+  document.getElementById('nouvelle-commande').addEventListener('click', () => {
+    formulaire.reset();
+    bouton.disabled = false;
+    document.getElementById('merci').classList.add('cache');
+    document.getElementById('formulaire-zone').classList.remove('cache');
+    window.scrollTo({ top: 0, behavior: 'smooth' });
   });
 </script>
 </body>
