@@ -63,39 +63,79 @@
     }
     fieldset {
       border: none;
-      margin: 0 0 1.4rem;
+      margin: 0 0 1.6rem;
       padding: 0;
+      min-width: 0;
     }
     legend, label.titre {
       display: block;
       font-weight: 600;
-      margin-bottom: .6rem;
-      font-size: 1.05rem;
+      margin-bottom: .7rem;
+      font-size: 1.1rem;
     }
-    .choix {
-      display: grid;
-      gap: .5rem;
-    }
-    .choix label {
-      display: flex;
+    .centre { text-align: center; }
+    .centre legend, .centre label.titre { width: 100%; text-align: center; }
+    #prenom { max-width: 340px; text-align: center; }
+
+    /* Bulles */
+    .bulles { display: flex; flex-wrap: wrap; gap: .5rem; }
+    .centre .bulles { justify-content: center; }
+    .bulles label {
+      position: relative;
+      display: inline-flex;
       align-items: center;
-      gap: .6rem;
-      padding: .65rem .9rem;
+      gap: .4rem;
+      padding: .5rem .95rem;
+      background: #fff;
       border: 2px solid var(--rose-pale);
-      border-radius: 16px;
+      border-radius: 20px;
       cursor: pointer;
-      transition: all .15s;
+      font-size: .95rem;
+      line-height: 1.25;
+      white-space: nowrap;
+      transition: transform .15s, background .15s, border-color .15s;
     }
-    .choix label:hover { border-color: var(--rose); }
-    .choix input { accent-color: var(--rose-fonce); }
-    .choix label:has(input:checked) {
-      background: var(--rose-pale);
+    .bulles label:hover { border-color: var(--rose); transform: translateY(-2px); }
+    .bulles input { position: absolute; opacity: 0; pointer-events: none; }
+    .bulles label:has(input:checked) {
+      background: var(--rose);
       border-color: var(--rose);
+      color: #fff;
+      transform: scale(1.04);
     }
-    .choix small { opacity: .65; }
-    input[type="text"], input[type="date"], textarea {
+    .bulles label:has(input:focus-visible) { outline: 3px solid var(--rose-fonce); outline-offset: 2px; }
+    .ambiance { display: grid; grid-template-columns: repeat(3, 1fr); max-width: 420px; margin: 0 auto; gap: .6rem; }
+    .ambiance label { flex-direction: column; justify-content: center; gap: .25rem; padding: .8rem .4rem; border-radius: 20px; font-size: 1.7rem; }
+    .ambiance label span { font-size: .95rem; }
+    @media (max-width: 480px) {
+      body { padding: 1.2rem .6rem 2rem; }
+      main { padding: 1.8rem 1rem; }
+      fieldset.carte { padding: 1.1rem .8rem 1.2rem; }
+      .bulles label { font-size: .85rem; padding: .45rem .7rem; }
+      .ambiance label { font-size: 1.5rem; padding: .7rem .3rem; }
+    }
+
+    /* Cartes */
+    .carte {
+      border-radius: 24px;
+      padding: 1.2rem 1.1rem 1.3rem;
+      margin-bottom: 1.6rem;
+    }
+    .carte legend { float: left; width: 100%; }
+    .carte legend + * { clear: both; }
+    .carte-bisous { background: #fff0f5; }
+    .carte-calins { background: #fff4ea; }
+    .carte-calins label { border-color: #ffe3cc; }
+
+    /* Détails */
+    .details { display: grid; gap: 1rem; margin-bottom: 1.8rem; }
+    .details label { display: flex; flex-direction: column; gap: .4rem; font-weight: 600; }
+    .details small { font-weight: 400; opacity: .6; }
+
+    input[type="text"], input[type="date"] {
       width: 100%;
       font: inherit;
+      font-weight: 400;
       color: inherit;
       padding: .7rem .9rem;
       border: 2px solid var(--rose-pale);
@@ -103,9 +143,7 @@
       outline: none;
       background: #fff;
     }
-    input:focus, textarea:focus { border-color: var(--rose); }
-    textarea { resize: vertical; min-height: 70px; }
-    .aide { font-size: .85rem; opacity: .65; margin-top: .3rem; }
+    input:focus { border-color: var(--rose); }
     button {
       width: 100%;
       font: inherit;
@@ -127,6 +165,14 @@
     #merci { text-align: center; }
     #merci .grand { font-size: 4rem; animation: battement 1.4s ease-in-out infinite; }
     #erreur { color: #c0392b; text-align: center; margin-top: 1rem; }
+    @media (min-width: 900px) {
+      main { max-width: 920px; padding: 2.4rem 2.8rem; }
+      .cartes { display: grid; grid-template-columns: 1fr 1fr; gap: 2.2rem; align-items: start; margin: .4rem 0 .6rem; }
+      .carte-bisous { transform: rotate(-1.2deg); }
+      .carte-calins { transform: rotate(1.2deg); margin-top: 1.2rem; }
+      .details { grid-template-columns: 1fr 1.6fr; gap: 1.5rem; }
+      button { max-width: 340px; display: block; margin: 0 auto; }
+    }
     footer { text-align: center; font-size: .8rem; opacity: .5; margin-top: 1.5rem; }
   </style>
 </head>
@@ -141,44 +187,54 @@
       <input type="hidden" name="form-name" value="reservation">
       <p class="cache"><label>Ne pas remplir : <input name="pot"></label></p>
 
-      <fieldset>
-        <label class="titre" for="prenom">Qui commande ?</label>
+      <fieldset class="centre">
+        <label class="titre" for="prenom">🙋 Qui commande ?</label>
         <input type="text" id="prenom" name="prenom" placeholder="Ton prénom (ou ton petit surnom)" required>
       </fieldset>
 
-      <fieldset>
-        <legend>Combien de bisous ? 💋</legend>
-        <div class="choix">
-          <label><input type="radio" name="bisous" value="0 : juste un regard tendre"> 0️⃣ <small>Juste un regard tendre</small></label>
-          <label><input type="radio" name="bisous" value="1 : un seul, mais bien placé" checked> 1️⃣ <small>Un seul, mais bien placé</small></label>
-          <label><input type="radio" name="bisous" value="2 : un pour toi, un pour moi"> 2️⃣ <small>Un pour toi, un pour moi</small></label>
-          <label><input type="radio" name="bisous" value="3 : front, nez, bout des lèvres"> 3️⃣ <small>Front, nez, bout des lèvres</small></label>
-          <label><input type="radio" name="bisous" value="4 : un par saison"> 4️⃣ <small>Un par saison</small></label>
-          <label><input type="radio" name="bisous" value="Une pluie de bisous (on arrête de compter)"> 🌧️ <small>Une pluie de bisous (on arrête de compter)</small></label>
-          <label><input type="radio" name="bisous" value="Infini : forfait illimité, sans engagement"> ♾️ <small>Forfait illimité, sans engagement</small></label>
+      <fieldset class="centre">
+        <legend>✨ Quelle ambiance ?</legend>
+        <div class="bulles ambiance">
+          <label><input type="radio" name="ambiance" value="Amical"> 🤝 <span>Amical</span></label>
+          <label><input type="radio" name="ambiance" value="Tendre" checked> 🥰 <span>Tendre</span></label>
+          <label><input type="radio" name="ambiance" value="Passionné"> 🔥 <span>Passionné</span></label>
         </div>
       </fieldset>
 
-      <fieldset>
-        <legend>Et en câlins ? 🤗</legend>
-        <div class="choix">
-          <label><input type="radio" name="calins" value="Aucun, je suis plutôt bisous"> 🙅 <small>Aucun, je suis plutôt bisous</small></label>
-          <label><input type="radio" name="calins" value="Câlin express (2 secondes chrono)" checked> ⚡ <small>Câlin express (2 secondes chrono)</small></label>
-          <label><input type="radio" name="calins" value="Câlin ours (10 secondes, grognement inclus)"> 🐻 <small>Câlin ours (10 secondes, grognement inclus)</small></label>
-          <label><input type="radio" name="calins" value="Câlin koala (durée indéterminée)"> 🐨 <small>Câlin koala (durée indéterminée)</small></label>
-          <label><input type="radio" name="calins" value="Câlin plaid + chocolat chaud"> ☕ <small>Câlin plaid + chocolat chaud</small></label>        </div>
+      <div class="cartes">
+      <fieldset class="carte carte-bisous">
+        <legend>💋 Combien de bisous ?</legend>
+        <div class="bulles">
+          <label><input type="radio" name="bisous" value="Juste un regard tendre"> 0️⃣ Juste un regard tendre</label>
+          <label><input type="radio" name="bisous" value="Un seul, mais bien placé" checked> 1️⃣ Un seul, mais bien placé</label>
+          <label><input type="radio" name="bisous" value="Un pour toi, un pour moi"> 2️⃣ Un pour toi, un pour moi</label>
+          <label><input type="radio" name="bisous" value="Front, nez, bout des lèvres"> 3️⃣ Front, nez, bout des lèvres</label>
+          <label><input type="radio" name="bisous" value="Un par saison"> 4️⃣ Un par saison</label>
+          <label><input type="radio" name="bisous" value="Une pluie de bisous (sans compter)"> 🌧️ Une pluie de bisous (sans compter)</label>
+        </div>
       </fieldset>
 
-      <fieldset>
-        <label class="titre" for="jour">Un jour en particulier ? 📅</label>
-        <input type="date" id="jour" name="jour">
-        <p class="aide">Facultatif. Sinon, livraison dès que possible.</p>
+      <fieldset class="carte carte-calins">
+        <legend>🤗 Et en câlins ?</legend>
+        <div class="bulles">
+          <label><input type="radio" name="calins" value="Aucun, je suis plutôt bisous"> 🙅 Aucun, je suis plutôt bisous</label>
+          <label><input type="radio" name="calins" value="Câlin express (2 secondes chrono)" checked> ⚡ Câlin express (2 secondes chrono)</label>
+          <label><input type="radio" name="calins" value="Câlin ours (grognement inclus)"> 🐻 Câlin ours (grognement inclus)</label>
+          <label><input type="radio" name="calins" value="Câlin koala (durée indéterminée)"> 🐨 Câlin koala (durée indéterminée)</label>
+          <label><input type="radio" name="calins" value="Câlin cuillère (canapé obligatoire)"> 🥄 Câlin cuillère (canapé obligatoire)</label>
+          <label><input type="radio" name="calins" value="Câlin plaid + chocolat chaud"> ☕ Câlin plaid + chocolat chaud</label>
+        </div>
       </fieldset>
+      </div>
 
-      <fieldset>
-        <label class="titre" for="mot">Un petit mot ? 💌</label>
-        <textarea id="mot" name="mot" placeholder="Facultatif"></textarea>
-      </fieldset>
+      <div class="details">
+        <label>📅 Un jour en particulier ? <small>Facultatif, sinon dès que possible</small>
+          <input type="date" name="jour">
+        </label>
+        <label>💌 Un petit mot ? <small>Facultatif, mais toujours apprécié</small>
+          <input type="text" name="mot" placeholder="Une précision, une envie…">
+        </label>
+      </div>
 
       <button type="submit" id="envoyer">Réserver 💕</button>
       <p id="erreur" class="cache">Oups, le pigeon voyageur s'est perdu. Réessaie !</p>
