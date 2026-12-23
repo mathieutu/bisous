@@ -9,3 +9,7 @@ Page unique pour réserver des bisous et des câlins. Les réservations passent 
 3. **Site configuration → Notifications → Form submission notifications → Email notification** : formulaire `reservation`, adresse de réception.
 
 Les réservations restent aussi consultables dans l'onglet **Forms** de Netlify.
+
+## Licence
+
+[AGPL-3.0](LICENSE) : le code est libre, et toute version modifiée mise en ligne doit aussi publier son code source.
